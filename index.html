@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d27">
+<title>Our Little New Year Surprise ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--pink:#ff7eb6;--gold:#ffd98a;--ink:#f9efff;--muted:#d4c3df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'Hind Siliguri',sans-serif;background:radial-gradient(circle at 15% 10%,#49204e 0,transparent 32%),radial-gradient(circle at 85% 35%,#30205c 0,transparent 35%),linear-gradient(145deg,#100b20,#1b1030 55%,#291331);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:45px 45px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.12}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+header{min-height:94vh;display:grid;place-items:center;text-align:center;padding:55px 20px;position:relative}
+.hero{max-width:850px;animation:rise 1s ease both}.eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:.8rem}
+h1{font:700 clamp(3.1rem,10vw,7rem)/1.05 'Playfair Display',serif;margin:18px 0;background:linear-gradient(90deg,#fff0f6,#ff8fbe,#ffe2a4);background-clip:text;color:transparent}
+.hero p{font-size:clamp(1.05rem,2.5vw,1.35rem);color:var(--muted);max-width:650px;margin:20px auto 30px}.heart{font-size:2.5rem;display:inline-block;animation:float 2.5s ease-in-out infinite}
+.btn{border:0;border-radius:99px;padding:13px 24px;background:linear-gradient(110deg,#ff77ad,#ffb5c9);color:#32112a;font:700 1rem inherit;font-family:inherit;cursor:pointer;box-shadow:0 8px 30px #ff78ae33;transition:.2s}.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+section{width:min(1050px,92%);margin:0 auto 80px;position:relative}.section-title{text-align:center;font:700 clamp(2rem,5vw,3rem) 'Playfair Display',serif;margin:0 0 12px}.sub{text-align:center;color:var(--muted);margin:0 auto 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#ffffff12,#ffffff07);border:1px solid #ffffff20;border-radius:22px;padding:24px;backdrop-filter:blur(10px);box-shadow:0 15px 40px #0002;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#ff9bc455}.card .emoji{font-size:2rem}.card h3{margin:10px 0 5px;color:#ffe1ed}.card p{color:var(--muted);margin:0;line-height:1.65}
+.memory{min-height:190px;display:flex;flex-direction:column;justify-content:space-between}.memory small{color:var(--gold);letter-spacing:1px}
+.timeline{max-width:720px;margin:auto;border-left:2px solid #ff8fba66;padding-left:25px}.moment{position:relative;margin:0 0 18px}.moment:before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--gold);left:-32px;top:27px;box-shadow:0 0 15px #ffd98a}
+.task{display:flex;align-items:center;justify-content:space-between;gap:12px}.task button{flex-shrink:0}.task.done{opacity:.6}.task.done h3{text-decoration:line-through}
+.surprise{text-align:center;padding:35px 20px}.gift{font-size:5rem;cursor:pointer;display:inline-block;filter:drop-shadow(0 8px 20px #ff7eb655);transition:.3s}.gift:hover{transform:rotate(-10deg) scale(1.12)}#loveNote{display:none;max-width:650px;margin:25px auto 0;text-align:left;animation:pop .5s ease;background:#fff9f0;color:#4b2541;padding:28px;border-radius:18px;box-shadow:0 20px 60px #0005;line-height:1.8}
+footer{text-align:center;color:#bbaac8;padding:15px 20px 45px}.confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;animation:fall linear forwards}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff1f7;color:#451c39;padding:12px 20px;border-radius:30px;box-shadow:0 5px 25px #0004;z-index:10;display:none}
+
+.photo-slot{height:280px;min-height:240px;border:1px dashed #ffb5d080;border-radius:15px;display:grid;place-items:center;position:relative;overflow:hidden;background:#ffffff0a;color:#ffe1ed;cursor:pointer;margin:14px 0}
+.photo-slot span{font-size:.95rem}.photo-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.photo-slot img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#100b20;position:absolute;inset:0}
+.photo-slot.has-photo img{display:block}.photo-slot.has-photo span{display:none}
+
+.memory-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px!important;font-size:.82rem}
+.memory-meta input{min-width:0;width:42%;flex:1;background:#ffffff12;border:1px solid #ffffff24;border-radius:8px;padding:7px;color:#fff;font:inherit;font-size:.8rem}
+.memory-meta input::placeholder{color:#cdbbd2}
+@media(max-width:600px){header{min-height:88vh}.card{padding:20px}.task{align-items:flex-start;flex-direction:column}.timeline{margin-left:12px}.photo-slot{height:250px;min-height:220px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="heart">💗</div>
+  <div class="eyebrow">A tiny little surprise • just for you</div>
+  <h1>Hello, 2027!</h1>
+  <p>আরও একটা নতুন বছর, আরও অনেক গল্প, হাসি, পাগলামি—আর প্রতিটা মুহূর্তে তুমি। এই ছোট্ট ওয়েবসাইটটা শুধু তোমার জন্য।</p>
+  <button class="btn" onclick="document.getElementById('memories').scrollIntoView()">আমাদের স্মৃতির বাক্স খুলে দেখি ✨</button>
+ </div>
+</header>
+
+<section id="memories">
+ <h2 class="section-title">Our 2026 Memories 📸</h2>
+ <p class="sub">দূরত্বের মাঝেও যতবার দেখা হয়েছে—প্রতিটা দেখা, ঘোরা আর একসঙ্গে কাটানো মুহূর্তের গল্প।</p>
+ <div class="grid">
+  <article class="card memory photo-memory">
+   <small>MEMORY 01</small>
+   <div class="photo-slot"><img alt="আমাদের স্মৃতি ১" src="memory-01.jpg" onload="this.parentElement.classList.add('has-photo')" onerror="this.style.display='none'" /><span>📷 এখানে ছবি যোগ করো</span></div>
+   <div><h3>Our First Meet of 2026 🥹</h3><p>২০২৬ সালে আমাদের প্রথম দেখা হওয়ার সেই সুন্দর মুহূর্ত—যেটা মনে পড়লে আজও মুখে হাসি চলে আসে।</p></div>
+  </article>
+  <article class="card memory photo-memory">
+   <small>MEMORY 02</small>
+   <div class="photo-slot"><img alt="আমাদের স্মৃতি ২" src="memory-02.jpg" onload="this.parentElement.classList.add('has-photo')" onerror="this.style.display='none'" /><span>📷 এখানে ছবি যোগ করো</span></div>
+   <div><h3>Our Fun Days 😂</h3><p>একসঙ্গে ঘোরা, হাসাহাসি আর পাগলামির স্মৃতি।</p></div>
+  </article>
+  <article class="card memory photo-memory">
+   <small>MEMORY 03</small>
+   <div class="photo-slot"><img alt="আমাদের স্মৃতি ৩" src="memory-03.jpg" onload="this.parentElement.classList.add('has-photo')" onerror="this.style.display='none'" /><span>📷 এখানে ছবি যোগ করো</span></div>
+   <div><h3>Our Little Dates 🌙</h3><p>যে দিনগুলোতে একসঙ্গে অনেকটা সময় কাটিয়েছিলাম।</p></div>
+  </article>
+  <article class="card memory photo-memory">
+   <small>MEMORY 04</small>
+   <div class="photo-slot"><img alt="আমাদের স্মৃতি ৪" src="memory-04.jpg" onload="this.parentElement.classList.add('has-photo')" onerror="this.style.display='none'" /><span>📷 এখানে ছবি যোগ করো</span></div>
+   <div><h3>Favourite Moments ❤️</h3><p>আমাদের সবচেয়ে প্রিয় couple ছবি আর candid মুহূর্ত।</p></div>
+  </article> 
+  <article class="card memory photo-memory">
+   <small>MEMORY 05</small>
+   <div class="photo-slot"><img alt="আমাদের স্মৃতি ৫" src="memory-05.jpg" onload="this.parentElement.classList.add('has-photo')" onerror="this.style.display='none'" /><span>📷 এখানে ছবি যোগ করো</span></div>
+   <div><h3>Our Little Adventure 🌸</h3><p>একসঙ্গে কাটানো সেই দিনটা—হাসি, ঘোরাঘুরি আর ছোট ছোট মুহূর্তে ভরা। ছবিটা দেখলেই যেন আবার সেই দিনটায় ফিরে যাই।</p></div>
+  </article>
+  <article class="card memory photo-memory">
+   <small>MEMORY 06</small>
+   <div class="photo-slot"><img alt="আমাদের স্মৃতি ৬" src="memory-06.jpg" onload="this.parentElement.classList.add('has-photo')" onerror="this.style.display='none'" /><span>📷 এখানে ছবি যোগ করো</span></div>
+   <div><h3>A Day to Remember 💞</h3><p>দূরত্ব পেরিয়ে যখন দেখা হয়, তখন সাধারণ একটা দিনও special হয়ে ওঠে। এই ছবিটা আমাদের তেমনই একটা প্রিয় স্মৃতি।</p></div>
+  </article>
+ </div>
+ 
+</section>
+
+<section>
+ <h2 class="section-title">Our little 2026 timeline 🗓️</h2>
+ <p class="sub">বছরটা পেরিয়ে গেল, কিন্তু গল্পগুলো থাকুক।</p>
+ <div class="timeline">
+  <div class="moment card"><small>JANUARY – MARCH</small><h3>প্রথম দেখা / বছরের শুরু 🌷</h3><p>প্রথম দেখা, প্রথম ছবি কিংবা বছরের প্রথম special মুহূর্ত।</p></div>
+  <div class="moment card"><small>APRIL – JUNE</small><h3>ঘোরাঘুরি আর পাগলামি 😜</h3><p>একসঙ্গে কোথাও যাওয়া, খাওয়া আর অনেক হাসির স্মৃতি।</p></div>
+  <div class="moment card"><small>JULY – SEPTEMBER</small><h3>আমাদের special দিনগুলো ❤️</h3><p>দেখা হওয়ার দিনগুলো—যেগুলো বারবার মনে করতে ইচ্ছে করে।</p></div>
+  <div class="moment card"><small>OCTOBER – DECEMBER</small><h3>শেষ দেখা, শেষের দিকের স্মৃতি ✨</h3><p>বছরের শেষের দিকের প্রিয় ছবি আর মুহূর্তগুলো।</p></div>
+ </div>
+</section>
+
+<section>
+ <h2 class="section-title">A few funny missions 😂</h2>
+ <p class="sub">মিশনগুলো complete করলে তুমি officially New Year Champion!</p>
+ <div class="grid" id="tasks">
+  <article class="card task"><div><h3>📞 Mission 01: 10-Minute Call</h3><p>আজ ১০ মিনিট video call—কোনও multitasking নয়, শুধু দুজনের গল্প।</p></div><button class="btn" onclick="completeTask(this)">Done!</button></article>
+  <article class="card task"><div><h3>🎤 Mission 02: গান চ্যালেঞ্জ</h3><p>Video call-এ একে অপরকে ২০ সেকেন্ডের গান গেয়ে শোনাও। সুর ভুল হলেও চলবে! 😂</p></div><button class="btn" onclick="completeTask(this)">Done!</button></article>
+  <article class="card task"><div><h3>🤳 Mission 03: Same-Time Selfie</h3><p>একই সময়ে selfie তুলে WhatsApp-এ পাঠাও—দেখি দুজনের expression কতটা মেলে!</p></div><button class="btn" onclick="completeTask(this)">Done!</button></article>
+  <article class="card task"><div><h3>🍜 Mission 04: Same Snack Date</h3><p>দুজনেই একই snack বা খাবার নিয়ে video call-এ mini date করো।</p></div><button class="btn" onclick="completeTask(this)">Done!</button></article>
+  <article class="card task"><div><h3>💌 Mission 05: Secret Voice Note</h3><p>আগে থেকে না জানিয়ে ৩০ সেকেন্ডের একটা sweet বা funny voice note পাঠাও।</p></div><button class="btn" onclick="completeTask(this)">Done!</button></article>
+  <article class="card task"><div><h3>🎬 Mission 06: Movie Date</h3><p>একই সময়ে একই movie বা episode চালিয়ে call-এ একসঙ্গে দেখো।</p></div><button class="btn" onclick="completeTask(this)">Done!</button></article>
+  <article class="card task"><div><h3>🕵️ Mission 07: Guess the Memory</h3><p>২০২৬-এর একটা পুরনো ছবি পাঠাও। অন্যজনকে বলতে হবে ছবির দিন কী হয়েছিল!</p></div><button class="btn" onclick="completeTask(this)">Done!</button></article>
+  <article class="card task"><div><h3>❤️ Mission 08: 3 Reasons</h3><p>একজন আরেকজনকে ৩টে কারণ বলবে—কেন তাকে এতটা miss করো।</p></div><button class="btn" onclick="completeTask(this)">Done!</button></article>
+ </div>
+</section>
+
+<section class="surprise">
+ <h2 class="section-title">One last surprise… 🎁</h2>
+ <p class="sub">এবার গিফটটা খোলো। কিন্তু সাবধানে—ভেতরে অনেক ভালোবাসা আছে!</p>
+ <div class="gift" role="button" tabindex="0" aria-label="Open surprise" onclick="openGift()" onkeydown="if(event.key==='Enter'||event.key===' '){openGift()}">🎁</div>
+ <div id="loveNote">
+  <h2 style="font-family:'Playfair Display',serif">To my favourite person, ❤️</h2>
+  নতুন বছরে তোমার জন্য আমার একটাই চাওয়া—তুমি সুস্থ থেকো, মন খুলে হাসো, নিজের সব স্বপ্ন পূরণ করো। ২০২৬-এর সুন্দর মুহূর্তগুলোকে সঙ্গে নিয়ে ২০২৭-এ আমরা আরও অনেক নতুন স্মৃতি বানাবো। ভুল-ভ্রান্তি, অভিমান, হাসি—সবকিছুর মাঝেও যেন একে অপরের হাতটা ধরে রাখতে পারি।<br><br>
+  তুমি আমার জীবনের খুব special একটা অংশ। Happy New Year, আমার ভালোবাসা! 🥂💗<br><br>
+  <strong>ইতি, তোমার মানুষটা।</strong>
+ </div>
+</section>
+<footer>Made with lots of love, just for you 💗<br><small>Goodbye 2026 • Hello 2027</small></footer>
+<div class="toast" id="toast"></div>
+<script>
+let completed=0;
+function completeTask(btn){
+ const card=btn.closest('.task');
+ if(card.classList.contains('done'))return;
+ card.classList.add('done');btn.textContent='Completed ✓';btn.disabled=true;completed++;
+ showToast(`Mission complete! ${completed}/6 🏆`);
+ if(completed===6){setTimeout(()=>{showToast('সব মিশন শেষ! তুমি New Year Champion! 👑');celebrate()},500)}
+}
+function openGift(){
+ const note=document.getElementById('loveNote');
+ note.style.display=note.style.display==='block'?'none':'block';
+ if(note.style.display==='block')celebrate();
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function celebrate(){
+ const symbols=['💗','✨','🎉','💖','⭐','🌸'];
+ for(let i=0;i<38;i++){
+  const el=document.createElement('div');el.className='confetti';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+'vw';el.style.fontSize=(14+Math.random()*18)+'px';el.style.animationDuration=(2+Math.random()*3)+'s';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),5200);
+ }
+}
+</script>
+</body>
+</html>
